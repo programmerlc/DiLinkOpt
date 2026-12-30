@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "current_version_code": 320,
+  "current_version_name": "3.2.0",
+  "releases": [
+    {
+      "version_code": 320,
+      "version_name": "3.2.0",
+      "release_date": "2026-04-12",
+      "title_plain": "实车红队稳态加固与双工业级座舱中心",
+      "title_geek": "v3.2.0 Red-Team Hardened Release (CLOCK_BOOTTIME + 16KB JNA 5.18.1 + Zero-Hardcoding)",
+      "items": [
+        {
+          "category": "feat",
+          "plain": "全新「车机环境总览」正式上线：100% 实机动态读取芯片、内存、温控、15.6寸显示、DiLink固件及天神之眼智驾域，系统未透出项绝不写死。",
+          "geek": "PlatformEnvCollector 7-Domain runtime probe (A-G) with MetricState.UnexposedIsolatedEcu & strict PII deny-list; 0 hardcoded vehicle specs."
+        },
+        {
+          "category": "feat",
+          "plain": "全新「操作审计与日志」中心：每笔修改均带防篡改指纹留档，支持按条回滚与 3 预设×3 通道一键脱敏导出。",
+          "geek": "Append-only SQLite WAL audit_ledger (SHA-256 hash chain + BEFORE UPDATE/DELETE triggers) + 3x5MiB bounded ring log (<256KB reverse pread)."
+        },
+        {
+          "category": "opt",
+          "plain": "新增三源错峰更新容灾（GitHub / 自定义 HTTPS 镜像 / Gitee），5G 车机检查更新最慢不超过 5.5 秒。",
+          "geek": "Staggered Happy-Eyeballs source resolver (0ms / +1.2s / +2.4s) + Obtainium JSON mirror rewriting with pinned signing cert SHA-256 check."
+        },
+        {
+          "category": "sec",
+          "plain": "实车防掉线加固：15 秒防黑屏缩放看门狗免疫锁车休眠，360° 倒车影像弹出不再腰斩正在执行的优化事务。",
+          "geek": "CLOCK_BOOTTIME DPI watchdog, ACTION_SCREEN_ON STR socket flush, activeTransactionCount-gated UserService unbind, 2s pingUserService() heartbeat, JNA 5.18.1 16KB alignment."
+        }
+      ]
+    },
+    {
+      "version_code": 310,
+      "version_name": "3.1.0",
+      "release_date": "2026-03-24",
+      "title_plain": "15.6 寸零滚动车规左轨与跨版无缝更新体验",
+      "title_geek": "v3.1.0 Zero-Scroll 600dp Left Rail, Three-Tier Breakpoints & Seamless Self-Upgrade",
+      "items": [
+        {
+          "category": "feat",
+          "plain": "左驾近手零滚动主导航栏精算定型（600dp），支持 1.20x 大字自动紧凑适配与横竖屏/分屏无缝切换。",
+          "geek": "BoxWithConstraints 600dp/520dp zero-scroll rail + >=840/600-840/<600dp breakpoints + configChanges zero-recreate Activity."
+        },
+        {
+          "category": "feat",
+          "plain": "新增升级后首次驻车 What's New 跨版合并弹窗与底部常驻离线「版本与更新」中心。",
+          "geek": "3-stage crash-free self-update (WAL TRUNCATE -> system_server ShizukuBinderWrapper(IPackageInstaller) -> MY_PACKAGE_REPLACED deferred reconciliation)."
+        },
+        {
+          "category": "opt",
+          "plain": "剔除无用启动组件并消除全屏双层重绘，车机冷启动提速至 150ms 以内。",
+          "geek": "Removed EmojiCompatInitializer/ProcessLifecycleInitializer via tools:node=remove; windowBackground=@null; hybrid 8MB RGB_565/ARGB_8888 IconPipeline."
+        }
+      ]
+    },
+    {
+      "version_code": 300,
+      "version_name": "3.0.0",
+      "release_date": "2026-02-18",
+      "title_plain": "简明白话与极客透视双模交互、6 大旗舰能力",
+      "title_geek": "v3.0.0 Plain/Geek Dual-Mode HMI, 6 Flagship Capabilities & 10-Crate Rust Core",
+      "items": [
+        {
+          "category": "feat",
+          "plain": "顶栏新增「简明白话 / 极客透视」一键切换，默认隐藏英文包名与命令行，普通车主 3 秒上手。",
+          "geek": "Dual-mode HMI renderer backed by UniFFI 0.33 panic=unwind 10-crate workspace."
+        },
+        {
+          "category": "feat",
+          "plain": "上线 100 分可溯源健康卡、量化压测对比实验室、比亚迪开源生态一键复活与防投毒车友会配方。",
+          "geek": "ScoreDeductionItem repair queue, Benchmark Lab, BYD ecosystem Auto-Healer, declarative .dilinkopt.json Redline sanitizer."
+        },
+        {
+          "category": "sec",
+          "plain": "全面推行免电脑 6 位码分屏配对向导与 1.5 秒防误触蓄力确认环。",
+          "geek": "NsdManager wireless debugging split-screen pairing + drawBehind radial HoldToConfirmButton."
+        }
+      ]
+    },
+    {
+      "version_code": 200,
+      "version_name": "2.0.0",
+      "release_date": "2025-12-05",
+      "title_plain": "两档冻结瘦身、OTA 时光机与手机扫码快传",
+      "title_geek": "v2.0.0 Tier A/B Freeze, Visual OTA Time-Machine & Zero-Resident LAN Drop-Box",
+      "items": [
+        {
+          "category": "feat",
+          "plain": "区分「无损停用（保数据）」与「深度瘦身冻结（清空间）」，并支持 8 秒防后悔一键撤销。",
+          "geek": "Tier A forceStop+disable-user vs Tier B FLAG_UPDATED_SYSTEM_APP uninstall+backup+SHA256."
+        },
+        {
+          "category": "feat",
+          "plain": "新增手机扫码免装传包与 OTA 前后快照对比时光机，关页即停 0 MB 后台占用。",
+          "geek": "On-demand hyper LAN Drop-Box with fast_qr SVG + 6-digit PIN + Snapshot Diff."
+        },
+        {
+          "category": "opt",
+          "plain": "新增高德离线地图与哨兵录像永久豁免保护目录（FileSieve）。",
+          "geek": "3-stage BLAKE3 duplicate scanner with immutable FileSieve protection rules."
+        }
+      ]
+    },
+    {
+      "version_code": 100,
+      "version_name": "1.0.0",
+      "release_date": "2025-10-01",
+      "title_plain": "宋享清风首个免 Root 座舱安全基线版",
+      "title_geek": "v1.0.0 Initial Clean-Room BYD DiLink 100 Safety Baseline",
+      "items": [
+        {
+          "category": "feat",
+          "plain": "确立比亚迪车控红线物理锁定、两阶段断电事务保护与纯文本 rollback.txt 兜底恢复。",
+          "geek": "BYD-Redline triple static lock, SQLite WAL 2PC transactions, 4-step POSIX atomic rollback.txt."
+        },
+        {
+          "category": "sec",
+          "plain": "坚守零 Root、零无障碍保活、零相机权限与零后台常驻四项车规安全底线。",
+          "geek": "MIT OR Apache-2.0 clean-room baseline with zero CAMERA / BIND_ACCESSIBILITY_SERVICE permissions."
+        }
+      ]
+    }
+  ]
+}

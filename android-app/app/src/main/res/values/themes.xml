@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Zero full-screen double overdraw on 15.6" Mali GPU: windowBackground is @null -->
+    <style name="Theme.DiLinkOpt" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@null</item>
+        <item name="android:statusBarColor">#0D1014</item>
+        <item name="android:navigationBarColor">#0D1014</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

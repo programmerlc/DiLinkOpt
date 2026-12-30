@@ -1,0 +1,28 @@
+[package]
+name = "dilinkopt-cleaner"
+description = "3-level walkdir+blake3 duplicate finder, FileSieve protection, and treemap storage analyzer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+dilinkopt-log.workspace = true
+regex-lite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+walkdir.workspace = true
+
+# Pure-Rust blake3 on non-aarch64 (C-free on Windows GNU host); NEON acceleration on aarch64 Android.
+[target.'cfg(not(target_arch = "aarch64"))'.dependencies]
+blake3.workspace = true
+
+[target.'cfg(target_arch = "aarch64")'.dependencies]
+blake3 = { version = "1.8", default-features = false, features = ["std", "neon"] }
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true

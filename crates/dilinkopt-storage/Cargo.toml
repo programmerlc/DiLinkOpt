@@ -1,0 +1,27 @@
+[package]
+name = "dilinkopt-storage"
+description = "SQLite WAL persistence (optional sqlite feature), append-only SHA-256 audit_ledger, and atomic rollback.txt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Bundled SQLite compiles C sources; enabled automatically on Android via dilinkopt-ffi.
+sqlite = ["dep:rusqlite"]
+
+[dependencies]
+dilinkopt-log.workspace = true
+hex.workspace = true
+rusqlite = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

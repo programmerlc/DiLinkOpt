@@ -1,0 +1,35 @@
+# Rust build artifacts
+target/
+**/*.rs.bk
+
+# Android / Gradle build & cache outputs
+android-app/.gradle/
+android-app/**/build/
+android-app/local.properties
+android-app/app/src/main/jniLibs/**/*.so
+*.apk
+*.aab
+*.ap_
+*.dex
+dist/
+
+# Signing secrets (NEVER commit)
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+
+# Local agent / workspace-only notes (do not publish to public repo)
+GEMINI.md
+byd-song-ultra-ev-2026-opensource-car-apps-report.md
+
+# IDE & OS artifacts
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log

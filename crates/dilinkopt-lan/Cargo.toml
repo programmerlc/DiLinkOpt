@@ -1,0 +1,28 @@
+[package]
+name = "dilinkopt-lan"
+description = "On-demand hyper 1.x LAN transfer server, fast_qr SVG generator, and offline web console"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+dilinkopt-log.workspace = true
+fast_qr.workspace = true
+hex.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+if-addrs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

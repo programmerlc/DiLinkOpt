@@ -1,0 +1,839 @@
+{
+  "schema_version": 1,
+  "ruleset_id": "byd_dilink100_mt8673_builtin",
+  "ruleset_version": "1.0.0",
+  "target_platform": "byd_dilink100_mt8673",
+  "updated_at": "2026-12-29",
+  "unknown_policy": "UnknownNotSafe",
+  "tiers": [
+    "BydRedline",
+    "SystemCore",
+    "Caution",
+    "Safe"
+  ],
+  "redline_prefixes": [
+    {
+      "prefix": "com.byd.",
+      "tier": "BydRedline",
+      "scope": "BRAND:byd",
+      "priority": 1,
+      "reason_zh": "比亚迪原厂车控、座舱交互与整车服务命名空间，未知包默认按红线上锁防误操作。"
+    },
+    {
+      "prefix": "com.dilink.",
+      "tier": "BydRedline",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "reason_zh": "DiLink 座舱框架与原厂系统核心服务前缀，停用可能导致车机桌面、语音或车联网失联。"
+    },
+    {
+      "prefix": "com.ts.car.",
+      "tier": "BydRedline",
+      "scope": "BRAND:byd",
+      "priority": 2,
+      "reason_zh": "中科创达车载 SOME/IP 及车身域控通信网关命名空间，关系仪表、环视与智驾协同。"
+    },
+    {
+      "prefix": "com.mediatek.",
+      "tier": "BydRedline",
+      "scope": "SOC:mt8673",
+      "priority": 1,
+      "reason_zh": "联发科 MT8673 芯片平台温控、基带与底层保护服务，停用存在过热或系统不稳定风险。"
+    },
+    {
+      "prefix": "android.car.",
+      "tier": "BydRedline",
+      "scope": "AOSP",
+      "priority": 1,
+      "reason_zh": "Android Automotive 车载系统框架服务。"
+    },
+    {
+      "prefix": "com.android.car.",
+      "tier": "BydRedline",
+      "scope": "AOSP",
+      "priority": 1,
+      "reason_zh": "Android Automotive 车载核心组件。"
+    }
+  ],
+  "rules": [
+    {
+      "package_name": "com.byd.car.server",
+      "tier": "BydRedline",
+      "scope": "BRAND:byd",
+      "priority": 2,
+      "display_name_zh": "比亚迪整车控制核心服务",
+      "category": "vehicle_control",
+      "plain_description_zh": "车机与整车 ECU 通信的总枢纽，负责空调、车窗、驾驶模式、能量回收及电池状态同步。",
+      "impact_warning_zh": "严禁停用或冻结！停用将导致空调、车控按键与车辆状态面板全面失灵。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.autoservice",
+      "tier": "BydRedline",
+      "scope": "BRAND:byd",
+      "priority": 2,
+      "display_name_zh": "比亚迪车辆总线与硬件服务",
+      "category": "vehicle_control",
+      "plain_description_zh": "承接车身硬件抽象层回调，维系方向盘按键、倒车信号与底盘设置联动。",
+      "impact_warning_zh": "严禁停用！停用会造成车身硬件控制异常及方向盘物理按键无响应。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.avm",
+      "tier": "BydRedline",
+      "scope": "BRAND:byd",
+      "priority": 2,
+      "display_name_zh": "360° 全景影像与透明底盘",
+      "category": "safety_vision",
+      "plain_description_zh": "控制倒车影像、360° 环视拼接、窄道辅助与透明底盘画面叠加。",
+      "impact_warning_zh": "严禁停用！属于行车安全核心，停用将丢失倒车影像与全景环视。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.launcher",
+      "tier": "BydRedline",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "display_name_zh": "DiLink 原厂车机桌面",
+      "category": "cockpit_ui",
+      "plain_description_zh": "DiLink UI 7.0 原厂主屏幕、车模3D卡片、壁纸地图桌面与分屏调度宿主。",
+      "impact_warning_zh": "严禁停用或替换！停用将导致车机黑屏、无法返回主页或破坏原厂分屏。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.systemui",
+      "tier": "BydRedline",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "display_name_zh": "DiLink 系统界面与底部空调栏",
+      "category": "cockpit_ui",
+      "plain_description_zh": "绘制顶部状态栏、下拉快捷中心、底部常驻空调控制 Dock 与音量条。",
+      "impact_warning_zh": "严禁停用！停用会导致底部空调 Dock 消失且无法盲操温度与除雾。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.carsetting",
+      "tier": "BydRedline",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "display_name_zh": "比亚迪车辆设置中心",
+      "category": "vehicle_control",
+      "plain_description_zh": "提供整车灯光、智驾辅助开关、充放电、座椅舒适与新能源保电参数设置。",
+      "impact_warning_zh": "严禁停用！停用后无法调整车辆核心安全与舒适配置。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.appstartmanagement",
+      "tier": "BydRedline",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "display_name_zh": "比亚迪原厂自启动管理",
+      "category": "cockpit_system",
+      "plain_description_zh": "DiLink 原厂应用自启动与后台保活授权管理器（用于配置导航/音乐保活）。",
+      "impact_warning_zh": "严禁停用！保留该组件可用于一键直达配置第三方开源音乐/导航白名单。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.byddevelopmenttools",
+      "tier": "BydRedline",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "display_name_zh": "比亚迪工程与开发者调试入口",
+      "category": "cockpit_system",
+      "plain_description_zh": "车机工程模式、USB/无线 ADB 调试开关与售后诊断服务入口。",
+      "impact_warning_zh": "严禁停用！停用可能锁死无线调试与售后救砖通道。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.ota",
+      "tier": "BydRedline",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "display_name_zh": "比亚迪官方整车 OTA 升级服务",
+      "category": "ota_service",
+      "plain_description_zh": "负责官方车机与整车域控固件推送检测、校验与安全刷写。",
+      "impact_warning_zh": "严禁停用！停用将导致无法接收官方安全修复与功能 OTA。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.voice",
+      "tier": "BydRedline",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "display_name_zh": "你好小迪 车载语音引擎",
+      "category": "voice_assistant",
+      "plain_description_zh": "全场景免唤醒车载语音识别与车控语音执行核心，支持控温、车窗与导航指令。",
+      "impact_warning_zh": "严禁停用！停用将失去行车语音控车与方向盘语音唤醒能力。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.byd.bluetooth",
+      "tier": "BydRedline",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "display_name_zh": "比亚迪蓝牙电话与音频协议栈",
+      "category": "connectivity",
+      "plain_description_zh": "管理车载免提通话、蓝牙数字钥匙协同及手机蓝牙音乐连接。",
+      "impact_warning_zh": "严禁停用！停用将导致蓝牙电话、手机音频与部分数字钥匙功能失效。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.ts.car.someip.service",
+      "tier": "BydRedline",
+      "scope": "BRAND:byd",
+      "priority": 2,
+      "display_name_zh": "车载 SOME/IP 跨域通信网关",
+      "category": "adas_gateway",
+      "plain_description_zh": "座舱域与仪表、智驾域控之间的以太网 SOME/IP 协议路由服务。",
+      "impact_warning_zh": "严禁停用！停用可能切断仪表联动与智驾信息渲染通道。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.mediatek.thermalmanager",
+      "tier": "BydRedline",
+      "scope": "SOC:mt8673",
+      "priority": 2,
+      "display_name_zh": "联发科 MT8673 芯片温控保护",
+      "category": "thermal_soc",
+      "plain_description_zh": "负责车机主控芯片高温降频保护与散热策略调度。",
+      "impact_warning_zh": "严禁停用！停用存在夏季暴晒工况下芯片过热重启或硬件受损风险。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.mediatek.dataprotection",
+      "tier": "BydRedline",
+      "scope": "SOC:mt8673",
+      "priority": 1,
+      "display_name_zh": "联发科平台数据保护服务",
+      "category": "soc_security",
+      "plain_description_zh": "MTK 芯片平台级存储与密钥保护组件。",
+      "impact_warning_zh": "严禁停用！避免破坏系统完整性校验或车机账户凭据。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.mediatek.engineermode",
+      "tier": "BydRedline",
+      "scope": "SOC:mt8673",
+      "priority": 1,
+      "display_name_zh": "联发科底层工程诊断组件",
+      "category": "soc_system",
+      "plain_description_zh": "MTK 芯片底层基带、射频与硬件测试支撑组件。",
+      "impact_warning_zh": "严禁停用！避免影响 5G 蜂窝网络与售后诊断。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "android",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "Android 系统核心框架",
+      "category": "aosp_core",
+      "plain_description_zh": "Android 操作系统底层框架与系统服务宿主进程。",
+      "impact_warning_zh": "系统根基组件，不可操作。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.systemui",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "Android 基础系统界面",
+      "category": "aosp_core",
+      "plain_description_zh": "提供基础状态栏、通知管理、权限弹窗与截屏界面支撑。",
+      "impact_warning_zh": "停用将导致系统界面崩溃且无法弹出权限确认框。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.settings",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "Android 系统设置",
+      "category": "aosp_core",
+      "plain_description_zh": "承载网络、存储、应用详情、通知频道及开发者无线调试页面。",
+      "impact_warning_zh": "停用后将无法进入系统设置与开启无线调试。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.packageinstaller",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "系统软件包安装程序",
+      "category": "aosp_core",
+      "plain_description_zh": "负责 APK/APKS 侧载安装、更新与卸载确认界面。",
+      "impact_warning_zh": "停用将导致无法安装或升级任何车载软件。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.permissioncontroller",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "系统权限控制器",
+      "category": "aosp_core",
+      "plain_description_zh": "处理运行时权限授权弹窗与安全策略校验。",
+      "impact_warning_zh": "停用将导致新安装软件无法授予定位或存储权限。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.webview",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "Android 系统 WebView 渲染内核",
+      "category": "aosp_core",
+      "plain_description_zh": "为车机内置网页登录、扫码授权与混合应用提供网页引擎。",
+      "impact_warning_zh": "停用会导致大量依赖内置网页的软件白屏闪退。",
+      "recommended_action": "Keep",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.bluetooth",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "Android 蓝牙底层服务",
+      "category": "aosp_core",
+      "plain_description_zh": "提供 A2DP、HFP、BLE 等蓝牙底层协议支持。",
+      "impact_warning_zh": "停用会导致蓝牙完全不可用。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.phone",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "车机 5G 蜂窝与通信服务",
+      "category": "aosp_core",
+      "plain_description_zh": "管理车载 eSIM 5G 流量连接、信号驻网与紧急呼叫（eCall）。",
+      "impact_warning_zh": "严禁停用！停用将断网并影响道路救援 eCall。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.providers.media.module",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 1,
+      "display_name_zh": "系统媒体库与存储提供程序",
+      "category": "aosp_core",
+      "plain_description_zh": "承载 MediaStore 文件索引、U 盘音频扫描与无权限下载目录导出。",
+      "impact_warning_zh": "停用会导致导出文件失败及本地音频/图片不可见。",
+      "recommended_action": "Keep",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.providers.settings",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "系统配置数据库服务",
+      "category": "aosp_core",
+      "plain_description_zh": "持久化保存系统亮度、声音、动画倍率与全局设置。",
+      "impact_warning_zh": "严禁停用！停用会导致系统全面异常。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.externalstorage",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 1,
+      "display_name_zh": "外部存储与文档选择服务",
+      "category": "aosp_core",
+      "plain_description_zh": "提供内置存储、行车记录仪 TF 卡与 USB OTG 访问支撑。",
+      "impact_warning_zh": "停用会影响文件读写与 U 盘包安装。",
+      "recommended_action": "Keep",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.android.networkstack",
+      "tier": "SystemCore",
+      "scope": "AOSP",
+      "priority": 2,
+      "display_name_zh": "系统网络协议栈",
+      "category": "aosp_core",
+      "plain_description_zh": "管理 Wi-Fi DHCP、热点分发与底层网络连接校验。",
+      "impact_warning_zh": "严禁停用！停用将导致 Wi-Fi、5G 及局域网扫码快传失效。",
+      "recommended_action": "Lock",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.autonavi.amapauto",
+      "tier": "Caution",
+      "scope": "ROM:dilink100",
+      "priority": 2,
+      "display_name_zh": "高德地图车机版（定制融合版）",
+      "category": "navigation",
+      "plain_description_zh": "原厂深度融合的导航软件，与小迪语音、仪表投屏（HUD/仪表地图）和桌面地图壁纸联动。",
+      "impact_warning_zh": "谨慎操作！停用后桌面地图卡片与仪表导航投屏会变黑；建议保留本体，仅关闭营销推送频道。",
+      "recommended_action": "Keep",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.baidu.BaiduMap.auto",
+      "tier": "Caution",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "百度地图车机版",
+      "category": "navigation",
+      "plain_description_zh": "可选装或预装的车载导航应用，提供红绿灯倒计时与车道级导航。",
+      "impact_warning_zh": "如日常主力使用百度地图请勿停用；若仅使用高德可设为驻车省电静默。",
+      "recommended_action": "RestrictBackground",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.iflytek.inputmethod",
+      "tier": "Caution",
+      "scope": "ROM:dilink100",
+      "priority": 1,
+      "display_name_zh": "讯飞输入法（车机默认输入法）",
+      "category": "ime",
+      "plain_description_zh": "原厂预装车载中文拼音与手写语音输入法。",
+      "impact_warning_zh": "谨慎操作！请务必在已安装并启用替代开源输入法（如 Fcitx5/小企鹅）后再停用，否则无法弹出键盘输入文字。",
+      "recommended_action": "Keep",
+      "oss_replacements": [
+        {
+          "name": "Fcitx5 for Android（小企鹅输入法）",
+          "package_hint": "org.fcitx.fcitx5.android",
+          "repo_url": "https://github.com/fcitx5-android/fcitx5-android",
+          "note_zh": "纯开源离线输入法，零云端广告与零后台偷跑。"
+        }
+      ]
+    },
+    {
+      "package_name": "com.sohu.inputmethod.sogou",
+      "tier": "Caution",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "搜狗输入法",
+      "category": "ime",
+      "plain_description_zh": "常见预装或自带商业输入法，后台可能附带词库同步与推广通知。",
+      "impact_warning_zh": "停用前请先确认系统已启用其他可用输入法，避免导航搜索无法打字。",
+      "recommended_action": "RestrictBackground",
+      "oss_replacements": [
+        {
+          "name": "Fcitx5 for Android（小企鹅输入法）",
+          "package_hint": "org.fcitx.fcitx5.android",
+          "repo_url": "https://github.com/fcitx5-android/fcitx5-android",
+          "note_zh": "离线极简无广告，支持大屏外接/触控键盘。"
+        }
+      ]
+    },
+    {
+      "package_name": "com.baidu.input",
+      "tier": "Caution",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "百度输入法",
+      "category": "ime",
+      "plain_description_zh": "预装或后装输入法应用。",
+      "impact_warning_zh": "停用前请确认已保留至少一个已激活的中文输入法。",
+      "recommended_action": "RestrictBackground",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.tencent.wecarflow",
+      "tier": "Caution",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "腾讯爱趣听（车载音频聚合）",
+      "category": "audio_aggregation",
+      "plain_description_zh": "整合 QQ 音乐、微信读书与新闻播报的预装车载音频入口，部分车型与小迪语音绑定。",
+      "impact_warning_zh": "若习惯语音点播 QQ 音乐请谨慎停用，可先设驻车省电静默；完全不用可安全停用。",
+      "recommended_action": "RestrictBackground",
+      "oss_replacements": [
+        {
+          "name": "MusicFree（开源插件化无广告音乐）",
+          "package_hint": "fun.upup.musicfree",
+          "repo_url": "https://github.com/maotoumao/MusicFree",
+          "note_zh": "开源干净无开屏广告，支持插件音源与本地无损 FLAC。"
+        }
+      ]
+    },
+    {
+      "package_name": "com.qiyi.video",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "爱奇艺视频",
+      "category": "entertainment",
+      "plain_description_zh": "商业长视频预装软件，常驻推送服务并容易在后台缓存推广物料消耗流量与内存。",
+      "impact_warning_zh": "无损停用不影响任何车控与导航；已更新的系统预装版还可通过深度瘦身释放大量空间。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": [
+        {
+          "name": "PiliPlus（开源高刷 B 站客户端）",
+          "package_hint": "com.example.piliplus",
+          "repo_url": "https://github.com/bggRGjQaUbCoE/PiliPlus",
+          "note_zh": "适配 15.6 寸大屏横屏，无广告且支持硬解高帧率。"
+        }
+      ]
+    },
+    {
+      "package_name": "com.qiyi.video.pad",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "爱奇艺 Pad / 车机大屏版",
+      "category": "entertainment",
+      "plain_description_zh": "大屏预装爱奇艺客户端，驻车观影外后台无必要常驻。",
+      "impact_warning_zh": "安全停用，不影响整车任何功能，需要时 1 秒恢复。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.ss.android.ugc.aweme",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "抖音（商业预装版）",
+      "category": "entertainment",
+      "plain_description_zh": "商业短视频应用，体积庞大且后台常驻保活与预加载流量消耗显著。",
+      "impact_warning_zh": "完全安全可停用，对车辆控制与 OTA 无任何影响。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": [
+        {
+          "name": "PiliPlus（开源轻量化视频）",
+          "package_hint": "com.example.piliplus",
+          "repo_url": "https://github.com/bggRGjQaUbCoE/PiliPlus",
+          "note_zh": "无后台偷跑与算法推送轰炸，驻车看视频更省心。"
+        }
+      ]
+    },
+    {
+      "package_name": "com.ss.android.ugc.aweme.car",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "抖音车机版",
+      "category": "entertainment",
+      "plain_description_zh": "预装车机短视频应用，平时不刷短视频时长期占空间与通知栏。",
+      "impact_warning_zh": "完全安全可无损停用，随时可重新启用。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.smile.gifmaker",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "快手（商业预装）",
+      "category": "entertainment",
+      "plain_description_zh": "商业短视频预装应用，后台推送与缓存体积较大。",
+      "impact_warning_zh": "完全安全可停用，不影响车机基础功能。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.youku.phone",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "优酷视频",
+      "category": "entertainment",
+      "plain_description_zh": "预装商业长视频软件，含广告推广 SDK 与后台消息通道。",
+      "impact_warning_zh": "安全可停用，需要看剧时 1 秒恢复启用。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.tencent.qqlive",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "腾讯视频",
+      "category": "entertainment",
+      "plain_description_zh": "预装商业视频应用，容易产生大量缓存与推送提醒。",
+      "impact_warning_zh": "安全可停用，不影响导航、语音及车辆控制。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.hunantv.imgo.activity",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "芒果 TV",
+      "category": "entertainment",
+      "plain_description_zh": "商业视频预装软件，常驻推送与缓存占用存储。",
+      "impact_warning_zh": "安全可停用，不影响整车任何核心功能。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.kugou.android.auto",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "酷狗音乐车机版",
+      "category": "music",
+      "plain_description_zh": "预装商业音乐客户端，会员广告与后台唤醒较多。",
+      "impact_warning_zh": "若改用开源音乐或本地无损播放器，可完全安全停用。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": [
+        {
+          "name": "MusicFree（开源免费插件音乐）",
+          "package_hint": "fun.upup.musicfree",
+          "repo_url": "https://github.com/maotoumao/MusicFree",
+          "note_zh": "轻快无广告，完美适配本地 FLAC 与多音源。"
+        },
+        {
+          "name": "LX-N-MUSIC-PLUS（洛雪魔改车载版）",
+          "package_hint": "cn.toside.music.mobile",
+          "repo_url": "https://github.com/lyswhut/lx-music-mobile",
+          "note_zh": "界面干净简洁，大屏歌单浏览舒适。"
+        }
+      ]
+    },
+    {
+      "package_name": "cn.kuwo.kwmusiccar",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "酷我音乐车机版",
+      "category": "music",
+      "plain_description_zh": "原厂常见预装商业车载音乐软件，开屏与会员提示频繁。",
+      "impact_warning_zh": "停用仅影响该软件自身，不影响蓝牙音乐或第三方音乐软件。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": [
+        {
+          "name": "MusicFree",
+          "package_hint": "fun.upup.musicfree",
+          "repo_url": "https://github.com/maotoumao/MusicFree",
+          "note_zh": "零广告、极低内存占用、支持车机保活白名单。"
+        }
+      ]
+    },
+    {
+      "package_name": "com.ximalaya.ting.android.car",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "喜马拉雅车机版",
+      "category": "audio_entertainment",
+      "plain_description_zh": "预装有声书与播客软件，常在后台同步推荐内容与唤醒芯片。",
+      "impact_warning_zh": "不听喜马拉雅可安全停用；偶尔收听可设为驻车省电静默。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": [
+        {
+          "name": "AntennaPod（开源免费无广告播客）",
+          "package_hint": "de.danoeh.antennapod",
+          "repo_url": "https://github.com/AntennaPod/AntennaPod",
+          "note_zh": "纯开源无广告播客客户端，支持离线缓存与定时关闭。"
+        }
+      ]
+    },
+    {
+      "package_name": "com.kaolafm.auto",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "考拉 FM / 云听车载电台",
+      "category": "audio_entertainment",
+      "plain_description_zh": "预装网络电台商业客户端，易在后台拉起音频服务与推送。",
+      "impact_warning_zh": "安全可停用，不影响原厂实体调频收音机功能。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.changba.car",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "车载 K 歌 / 唱吧预装版",
+      "category": "entertainment",
+      "plain_description_zh": "驻车娱乐 K 歌商业应用，平时不用时占用较大本地包体与缓存。",
+      "impact_warning_zh": "不常在车内 K 歌可安全停用，想用时随时 1 秒启用。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.tencent.karaoke",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "全民 K 歌",
+      "category": "entertainment",
+      "plain_description_zh": "商业 K 歌娱乐软件，包体大且后台社交推送较多。",
+      "impact_warning_zh": "完全安全可停用，不影响车机麦克风与小迪语音。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.sina.weibo",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "微博",
+      "category": "social_bloat",
+      "plain_description_zh": "高频后台唤醒与热搜推送的商业社交软件，不适合车机常驻。",
+      "impact_warning_zh": "完全安全可停用，显著减少后台唤醒与 5G 流量偷跑。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.ss.android.article.news",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "今日头条",
+      "category": "news_bloat",
+      "plain_description_zh": "资讯推送软件，高频新闻弹窗与后台数据预取容易干扰行车专注度。",
+      "impact_warning_zh": "完全安全可停用，减少通知干扰与流量消耗。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.netease.newsreader.activity",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "网易新闻",
+      "category": "news_bloat",
+      "plain_description_zh": "商业新闻资讯客户端，后台推送频繁。",
+      "impact_warning_zh": "完全安全可停用，不影响系统运行。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.xingin.xhs",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "小红书",
+      "category": "social_bloat",
+      "plain_description_zh": "商业图文视频社区，图床缓存增长迅速。",
+      "impact_warning_zh": "完全安全可停用或设为驻车省电静默。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.taobao.taobao",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "手机淘宝",
+      "category": "shopping_bloat",
+      "plain_description_zh": "大型电商商业应用，多进程唤醒与大体积缓存明显拖慢车机流畅度。",
+      "impact_warning_zh": "完全安全可停用。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.jingdong.app.mall",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "京东商城",
+      "category": "shopping_bloat",
+      "plain_description_zh": "大型商业购物软件，后台营销推送较多。",
+      "impact_warning_zh": "完全安全可停用。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.dragon.read",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "番茄免费小说",
+      "category": "reading_bloat",
+      "plain_description_zh": "含广告 SDK 的商业阅读/听书应用。",
+      "impact_warning_zh": "完全安全可停用。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.ss.android.auto",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "懂车帝",
+      "category": "news_bloat",
+      "plain_description_zh": "商业汽车资讯软件，高频推送通知。",
+      "impact_warning_zh": "完全安全可停用，不影响任何车控与车载服务。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": []
+    },
+    {
+      "package_name": "com.UCMobile",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "UC 浏览器",
+      "category": "browser_bloat",
+      "plain_description_zh": "商业资讯浏览器，内置资讯流推送与较重广告组件。",
+      "impact_warning_zh": "安全可停用，可换用开源轻量化浏览器。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": [
+        {
+          "name": "Cromite / Firefox Focus",
+          "package_hint": "org.cromite.cromite",
+          "repo_url": "https://github.com/uazo/cromite",
+          "note_zh": "开源内置广告拦截，大屏浏览干净无弹窗。"
+        }
+      ]
+    },
+    {
+      "package_name": "com.tencent.mtt",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "QQ 浏览器",
+      "category": "browser_bloat",
+      "plain_description_zh": "商业预装浏览器，包含热榜资讯推送与大体积 X5 内核。",
+      "impact_warning_zh": "安全可停用，不影响系统 WebView。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": [
+        {
+          "name": "Cromite",
+          "package_hint": "org.cromite.cromite",
+          "repo_url": "https://github.com/uazo/cromite",
+          "note_zh": "基于 Chromium 的开源去广告浏览器。"
+        }
+      ]
+    },
+    {
+      "package_name": "com.netease.cloudmusic.iot",
+      "tier": "Safe",
+      "scope": "COMMERCIAL",
+      "priority": 1,
+      "display_name_zh": "网易云音乐车机版（IoT）",
+      "category": "music",
+      "plain_description_zh": "预装网易云音乐车机版。注意：若安装 DiPlay 或修改版云音乐，可能与原厂包名存在签名冲突。",
+      "impact_warning_zh": "安全可停用；如需要改用开源播放生态，先停用该包再核对小迪语音音源配置。",
+      "recommended_action": "DisableTierA",
+      "oss_replacements": [
+        {
+          "name": "MusicFree / LX-N-MUSIC-PLUS",
+          "package_hint": "fun.upup.musicfree",
+          "repo_url": "https://github.com/maotoumao/MusicFree",
+          "note_zh": "开源无广告、不抢占系统音频焦点，支持一键生态保活。"
+        }
+      ]
+    }
+  ]
+}

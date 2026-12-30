@@ -1,0 +1,63 @@
+[package]
+name = "dilinkopt-ffi"
+description = "UniFFI 0.33 cdylib bridge exposing dilinkopt-core to Android Compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "dilinkopt_ffi"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+# UniFFI proc-macro scaffolding emits unsafe extern "C" glue; keep clippy safety denies strict.
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+arithmetic_side_effects = "warn"
+mem_forget = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[features]
+default = []
+sqlite = ["dilinkopt-core/sqlite", "dilinkopt-storage/sqlite"]
+native-tls-adb = ["dilinkopt-core/native-tls-adb"]
+android-full = ["sqlite", "native-tls-adb"]
+
+[dependencies]
+dilinkopt-adb.workspace = true
+dilinkopt-audit.workspace = true
+dilinkopt-cleaner.workspace = true
+dilinkopt-core.workspace = true
+dilinkopt-diag.workspace = true
+dilinkopt-lan.workspace = true
+dilinkopt-log.workspace = true
+dilinkopt-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+uniffi.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# Enable uniffi CLI bindgen only on non-Android host targets so the Android .so stays lean.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+uniffi = { version = "0.33", features = ["tokio", "cli"] }
+
+# Automatically enable native C/Android backends when cross-compiling for Android NDK.
+[target.'cfg(target_os = "android")'.dependencies]
+dilinkopt-core = { path = "../dilinkopt-core", features = ["sqlite", "native-tls-adb"] }
+dilinkopt-storage = { path = "../dilinkopt-storage", features = ["sqlite"] }

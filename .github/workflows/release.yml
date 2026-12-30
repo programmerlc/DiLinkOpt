@@ -1,0 +1,208 @@
+name: Release（全自动多端构建、签名与 GitHub Release 发布）
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "发布标签名（例如 v3.2.0）"
+        required: true
+        default: "v3.2.0"
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  ANDROID_COMPILE_SDK: "35"
+  ANDROID_BUILD_TOOLS: "35.0.0"
+  ANDROID_NDK_VERSION: "27.2.12479018"
+  CARGO_NDK_VERSION: "4.1.2"
+
+jobs:
+  build-android-and-linux-cli:
+    name: 构建 Android arm64-v8a APK 与 Linux CLI
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag_name: ${{ steps.meta.outputs.tag_name }}
+      signed: ${{ steps.sign.outputs.signed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag & version
+        id: meta
+        run: |
+          TAG="${{ github.event.inputs.tag_name || github.ref_name }}"
+          VER="${TAG#v}"
+          echo "tag_name=${TAG}" >> "${GITHUB_OUTPUT}"
+          echo "version=${VER}" >> "${GITHUB_OUTPUT}"
+
+      - name: Setup JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Rust stable + aarch64-linux-android
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+          targets: aarch64-linux-android
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-ndk ${{ env.CARGO_NDK_VERSION }}
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk@${{ env.CARGO_NDK_VERSION }}
+
+      - name: Setup Android SDK, Build-Tools & NDK r27c
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-${{ env.ANDROID_COMPILE_SDK }}
+            build-tools;${{ env.ANDROID_BUILD_TOOLS }}
+            ndk;${{ env.ANDROID_NDK_VERSION }}
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode optional Release Keystore from Secrets
+        id: sign
+        env:
+          KS_B64: ${{ secrets.DILINKOPT_KEYSTORE_BASE64 }}
+        run: |
+          if [[ -n "${KS_B64}" ]]; then
+            echo "${KS_B64}" | base64 --decode > /tmp/dilinkopt-release.jks
+            echo "DILINKOPT_KEYSTORE_PATH=/tmp/dilinkopt-release.jks" >> "${GITHUB_ENV}"
+            echo "signed=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "未配置 DILINKOPT_KEYSTORE_BASE64 Secret，将输出 unsigned 与 debug APK（可在仓库 Secrets 补配后自动正式签名）。"
+            echo "signed=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Run full build-all.sh (Rust tests + arm64 .so + UniFFI + Release APK + 16KB/aapt2 gates)
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/${{ env.ANDROID_NDK_VERSION }}
+          DILINKOPT_VERSION: ${{ steps.meta.outputs.version }}
+          DILINKOPT_KEYSTORE_PASSWORD: ${{ secrets.DILINKOPT_KEYSTORE_PASSWORD }}
+          DILINKOPT_KEY_ALIAS: ${{ secrets.DILINKOPT_KEY_ALIAS }}
+          DILINKOPT_KEY_PASSWORD: ${{ secrets.DILINKOPT_KEY_PASSWORD }}
+        run: |
+          chmod +x scripts/build-all.sh
+          ./scripts/build-all.sh
+
+      - name: Cleanup temporary keystore
+        if: always()
+        run: rm -f /tmp/dilinkopt-release.jks
+
+      - name: Generate Chinese Release Notes from assets/changelog_zh.json
+        run: |
+          python3 - "${{ steps.meta.outputs.version }}" "${{ steps.sign.outputs.signed }}" <<'PY'
+          import json, pathlib, sys
+          ver, signed = sys.argv[1], sys.argv[2]
+          data = json.loads(pathlib.Path("android-app/app/src/main/assets/changelog_zh.json").read_text(encoding="utf-8"))
+          rel = next((r for r in data["releases"] if r["version_name"] == ver), data["releases"][0])
+          cat_map = {"feat": "新功能", "opt": "体验优化", "sec": "安全与修复"}
+          lines = [
+              f"## DiLinkOpt（宋享清风）v{ver}",
+              "",
+              f"> **{rel['title_plain']}**（`{rel['release_date']}` · 适配 2026 款比亚迪宋 Ultra EV 605 超越版 / DiLink 100 `arm64-v8a`）",
+              "",
+              "### 更新亮点",
+          ]
+          for item in rel["items"]:
+              lines.append(f"- **[{cat_map.get(item['category'], '变更')}]** {item['plain']}")
+              lines.append(f"  - 极客说明：`{item['geek']}`")
+          lines += [
+              "",
+              "### 质量门禁自动核验",
+              "- Rust 10-Crate `clippy -D warnings` 与全量单元/模糊测试：PASS",
+              "- Android `arm64-v8a` 全量 `.so` 16KB 页对齐与 `zipalign -c -P 16 4`：PASS",
+              "- Manifest 零 `CAMERA`、零无障碍、零 `exported=true` Provider、零隐藏冷启器：PASS",
+          ]
+          if signed != "true":
+              lines += [
+                  "",
+                  "> 提示：本次发布尚未在仓库 Secrets 配置私有正式签名证书（`DILINKOPT_KEYSTORE_BASE64` 等 4 项），因此附带 `unsigned` Release 包与可直接试装的 `debug` 包；如需正式签名自动发布请参见 `安装文档.md` 第五节。",
+              ]
+          pathlib.Path("dist/RELEASE_NOTES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Upload Android & Linux CLI artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-android-linux
+          path: dist/
+
+  build-windows-cli:
+    name: 构建 Windows x86_64 CLI
+    runs-on: windows-latest
+    needs: build-android-and-linux-cli
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build dilinkopt-cli (Windows x86_64 Release)
+        run: cargo build --release -p dilinkopt-cli
+
+      - name: Stage Windows CLI artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-win | Out-Null
+          Copy-Item target\release\dilinkopt-cli.exe "dist-win\dilinkopt-cli-v${{ needs.build-android-and-linux-cli.outputs.version }}-windows-x86_64.exe"
+
+      - name: Upload Windows CLI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows-cli
+          path: dist-win/
+
+  publish-github-release:
+    name: 合并校验并发布 GitHub Release
+    runs-on: ubuntu-latest
+    needs: [build-android-and-linux-cli, build-windows-cli]
+    steps:
+      - name: Download Android & Linux artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-android-linux
+          path: release-bundle
+
+      - name: Download Windows CLI artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-windows-cli
+          path: release-bundle
+
+      - name: Regenerate unified SHA256SUMS.txt
+        run: |
+          cd release-bundle
+          rm -f SHA256SUMS.txt
+          sha256sum DiLinkOpt-* dilinkopt-cli-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.build-android-and-linux-cli.outputs.tag_name }}
+          name: "DiLinkOpt（宋享清风）${{ needs.build-android-and-linux-cli.outputs.tag_name }}"
+          body_path: release-bundle/RELEASE_NOTES.md
+          draft: false
+          prerelease: false
+          files: |
+            release-bundle/DiLinkOpt-*
+            release-bundle/dilinkopt-cli-*
+            release-bundle/SHA256SUMS.txt

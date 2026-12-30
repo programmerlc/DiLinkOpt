@@ -1,0 +1,134 @@
+name: CI（全仓质检与 Android arm64 构建门禁）
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  ANDROID_COMPILE_SDK: "35"
+  ANDROID_BUILD_TOOLS: "35.0.0"
+  ANDROID_NDK_VERSION: "27.2.12479018"
+  CARGO_NDK_VERSION: "4.1.2"
+
+jobs:
+  rust-quality:
+    name: Rust 10-Crate 质量与安全门禁
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run Clippy (-D warnings, 0 unsafe/unwrap/indexing)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run Rust workspace tests (incl. proptest fuzzers & unwind test)
+        run: cargo test --workspace
+
+      - name: Smoke-test dilinkopt-cli
+        run: |
+          cargo run -p dilinkopt-cli -- version
+          cargo run -p dilinkopt-cli -- doctor
+          cargo run -p dilinkopt-cli -- export-obtainium --policy staggered
+
+      - name: Install & run cargo-deny license/ban gate
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses bans
+
+      - name: Verify Zero-Hardcoding invariant on production telemetry sources
+        run: |
+          if grep -En "254 TOPS|192 线" crates/dilinkopt-diag/src/ android-app/app/src/main/kotlin/io/dilinkopt/car/bridge/PlatformEnvCollector.kt; then
+            echo "ERROR: Hardcoded brochure vehicle specs detected in production telemetry code!"
+            exit 1
+          fi
+
+  android-arm64-build:
+    name: Android arm64-v8a NDK + UniFFI + Release APK 门禁
+    runs-on: ubuntu-latest
+    needs: rust-quality
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Rust stable + aarch64-linux-android
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-ndk ${{ env.CARGO_NDK_VERSION }}
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk@${{ env.CARGO_NDK_VERSION }}
+
+      - name: Setup Android SDK, Build-Tools & NDK r27c
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-${{ env.ANDROID_COMPILE_SDK }}
+            build-tools;${{ env.ANDROID_BUILD_TOOLS }}
+            ndk;${{ env.ANDROID_NDK_VERSION }}
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run full cross-build, UniFFI bindgen, Gradle tests & 16KB/aapt2 gates
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/${{ env.ANDROID_NDK_VERSION }}
+          SKIP_RUST_TESTS: "1"
+          DILINKOPT_VERSION: "3.2.0"
+        run: |
+          chmod +x scripts/build-all.sh
+          ./scripts/build-all.sh
+
+      - name: Verify ALL .so inside Release APK are 16KB page aligned
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/${{ env.ANDROID_NDK_VERSION }}
+        run: |
+          READELF="${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          for apk in dist/DiLinkOpt-v*-arm64*.apk; do
+            echo "=== Inspecting APK: $(basename "$apk") ==="
+            rm -rf /tmp/apk-so-check && mkdir -p /tmp/apk-so-check
+            unzip -o -j "$apk" "lib/arm64-v8a/*.so" -d /tmp/apk-so-check
+            for so in /tmp/apk-so-check/*.so; do
+              echo "Checking 16KB alignment: $(basename "$so")"
+              "${READELF}" -l "$so" | grep "LOAD" | while read -r line; do
+                if [[ "$line" != *"0x4000"* ]]; then
+                  echo "FAIL: $so not 16KB aligned -> $line"
+                  exit 1
+                fi
+              done
+            done
+          done
+
+      - name: Upload CI APK & SHA256SUMS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dilinkopt-ci-dist
+          path: dist/
+          retention-days: 14

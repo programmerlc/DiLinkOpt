@@ -1,0 +1,31 @@
+DiLinkOpt (宋享清风)
+Copyright 2026 DiLinkOpt Contributors
+
+This product is dual-licensed under the MIT License or the Apache License,
+Version 2.0, at your option.
+
+================================================================================
+Third-Party Attributions
+================================================================================
+
+1. Slimmed Android Native Library (.so) SDK Rule Subset
+   Location: rules/sdk_so_subset_apache2.json
+   Derived from: LibChecker-Rules (https://github.com/LibChecker/LibChecker-Rules)
+   License: Apache License, Version 2.0
+   Modifications: Curated and slimmed subset of common Android native (.so)
+   framework, media, WebView, analytics, advertising, and crash-reporting
+   library identifiers normalized into DiLinkOpt's offline JSON schema for
+   low-memory in-vehicle APK auditing.
+
+2. Clean-Room BYD DiLink 100 / MT8673 Safety Ruleset
+   Location: rules/byd_dilink100_rules.json
+   Authored clean-room by DiLinkOpt Contributors under MIT OR Apache-2.0.
+
+3. Shizuku API (dev.rikka.shizuku)
+   License: Apache License, Version 2.0
+
+4. Java Native Access (JNA 5.18.1)
+   License: Apache License, Version 2.0 OR LGPL-2.1 (used under Apache-2.0)
+
+5. AndroidX Jetpack & Kotlin Coroutines / Immutable Collections
+   License: Apache License, Version 2.0

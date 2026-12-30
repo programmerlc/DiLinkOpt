@@ -1,0 +1,22 @@
+[package]
+name = "dilinkopt-adb"
+description = "AdbTransport trait, idempotency tiers, dynamic active_uid, and optional libadb STLS transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Enables wireless ADB STLS+SPAKE2 backend; enabled automatically on Android via dilinkopt-ffi.
+native-tls-adb = ["dep:libadb"]
+
+[dependencies]
+dilinkopt-log.workspace = true
+libadb = { workspace = true, optional = true }
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true

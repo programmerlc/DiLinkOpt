@@ -1,0 +1,75 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/dilinkopt-log",
+    "crates/dilinkopt-audit",
+    "crates/dilinkopt-cleaner",
+    "crates/dilinkopt-diag",
+    "crates/dilinkopt-storage",
+    "crates/dilinkopt-adb",
+    "crates/dilinkopt-lan",
+    "crates/dilinkopt-core",
+    "crates/dilinkopt-ffi",
+    "crates/dilinkopt-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+arithmetic_side_effects = "warn"
+mem_forget = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[workspace.dependencies]
+# Internal workspace crates (strict layered DAG, zero circular dependencies)
+dilinkopt-log = { path = "crates/dilinkopt-log" }
+dilinkopt-audit = { path = "crates/dilinkopt-audit" }
+dilinkopt-cleaner = { path = "crates/dilinkopt-cleaner" }
+dilinkopt-diag = { path = "crates/dilinkopt-diag" }
+dilinkopt-storage = { path = "crates/dilinkopt-storage" }
+dilinkopt-adb = { path = "crates/dilinkopt-adb" }
+dilinkopt-lan = { path = "crates/dilinkopt-lan" }
+dilinkopt-core = { path = "crates/dilinkopt-core" }
+
+# Shared external dependencies (100% C-free on Windows GNU host unless feature-gated)
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+hex = "0.4"
+thiserror = "2.0"
+tokio = { version = "1.55", default-features = false, features = ["rt-multi-thread", "macros", "time", "sync", "net", "io-util"] }
+tokio-util = "0.7"
+regex-lite = "0.1"
+walkdir = "3.1"
+blake3 = { version = "1.8", default-features = false, features = ["std", "pure"] }
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+hyper = { version = "1.13", default-features = false, features = ["http1", "server"] }
+http-body-util = "0.1"
+hyper-util = { version = "0.1", default-features = false, features = ["tokio", "http1", "server"] }
+fast_qr = { version = "0.15", features = ["svg"] }
+if-addrs = "0.16"
+clap = { version = "4.6", features = ["derive"] }
+proptest = "1.12"
+tempfile = "3.27"
+uuid = { version = "1.30", features = ["v7", "serde"] }
+uniffi = { version = "0.33", features = ["tokio"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+libadb = "0.10"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"
