@@ -109,7 +109,7 @@ jobs:
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/${{ env.ANDROID_NDK_VERSION }}
           SKIP_RUST_TESTS: "1"
-          DILINKOPT_VERSION: "3.2.0"
+          DILINKOPT_VERSION: "3.2.1"
         run: |
           chmod +x scripts/build-all.sh
           ./scripts/build-all.sh

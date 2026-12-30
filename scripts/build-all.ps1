@@ -16,7 +16,7 @@
 param(
     [switch]$SkipRustTests,
     [switch]$SkipAndroidTests,
-    [string]$Version = "3.2.0"
+    [string]$Version = "3.2.1"
 )
 
 Set-StrictMode -Version Latest

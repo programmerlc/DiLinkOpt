@@ -1,8 +1,27 @@
 {
   "schema_version": 1,
-  "current_version_code": 320,
-  "current_version_name": "3.2.0",
+  "current_version_code": 321,
+  "current_version_name": "3.2.1",
   "releases": [
+    {
+      "version_code": 321,
+      "version_name": "3.2.1",
+      "release_date": "2026-12-30",
+      "title_plain": "车机大屏流畅度再提速与高强度正式签名体系上线",
+      "title_geek": "v3.2.1 Compose 1.8.3 / Kotlin 2.1.21 / Coroutines 1.10.2 Tier-1 Upgrade & RSA-4096 v3 Signing",
+      "items": [
+        {
+          "category": "opt",
+          "plain": "升级车机界面渲染引擎至新一代 Compose 1.8 与 Kotlin 2.1，长列表滑动、标签页切换与 15.6 寸大屏重组更顺滑省电。",
+          "geek": "Upgraded Compose BOM 2024.10.01 -> 2025.07.00 (Compose 1.8.3), Kotlin 2.0.21 -> 2.1.21, kotlinx-coroutines 1.9.0 -> 1.10.2, kotlinx-collections-immutable 0.3.8 -> 0.4.0 while keeping AGP 8.7.3 / compileSdk 35 / JNA 5.18.1 / NDK r27c stability baseline."
+        },
+        {
+          "category": "sec",
+          "plain": "正式启用高强度 RSA-4096 v3 安装包签名标准，兼顾车机直接安装与后续跨版本无缝覆盖升级安全。",
+          "geek": "APK Signature Scheme v3 (RSA-4096 / SHA512withRSA, v1 disabled) + verified zipalign -P 16 4 alignment & cargo-deny 0.22 license/ban CI enforcement."
+        }
+      ]
+    },
     {
       "version_code": 320,
       "version_name": "3.2.0",
