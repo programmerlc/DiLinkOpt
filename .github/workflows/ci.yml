@@ -46,10 +46,13 @@ jobs:
           cargo run -p dilinkopt-cli -- doctor
           cargo run -p dilinkopt-cli -- export-obtainium --policy staggered
 
-      - name: Install & run cargo-deny license/ban gate
-        uses: EmbarkStudios/cargo-deny-action@v2
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@v2
         with:
-          command: check licenses bans
+          tool: cargo-deny
+
+      - name: Run cargo-deny license & ban gate
+        run: cargo deny check licenses bans
 
       - name: Verify Zero-Hardcoding invariant on production telemetry sources
         run: |
